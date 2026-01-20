@@ -1,0 +1,28 @@
+<!-- <h2>Register</h2>
+<form (ngSubmit)="register()">
+    <input [(ngModel)]="username" name="username">
+    <input [(ngModel)]="email" name="email">
+    <input [(ngModel)]="password" name="password" type="password">
+    <button>Register</button>
+</form> -->
+
+<div>
+    <h2>Register</h2>
+    <form (submit)="register(); $event.preventDefault()">
+        <input [(ngModel)]="firstname" name="firstname" placeholder="Firstname" required /> <br>
+        <input [(ngModel)]="lastname" name="lastname" placeholder="Lastname" required /> <br>
+        <input [(ngModel)]="email" name="email" placeholder="Email" required /> <br>
+        <input [(ngModel)]="password" name="password" type="password" placeholder="Password" required /> <br>
+        <div>
+            <select [(ngModel)]="role" name="role">
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="MANAGER">MANAGER</option>
+            </select>
+        </div>
+        <button type="submit">Register</button> <br>
+        <div *ngIf="error" style="color:red">{{ error }}</div>
+    </form>
+    <a routerLink="/login">Login</a>
+
+</div>
